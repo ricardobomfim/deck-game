@@ -1,0 +1,38 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: deck-game
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/deckgame}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:bomfim}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    default-property-inclusion: NON_NULL
+
+deck-api:
+  base-url: ${DECK_API_BASE_URL:https://deckofcardsapi.com}
+
+logging:
+  level:
+    com.desafio.deckgame: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:deckgame;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
