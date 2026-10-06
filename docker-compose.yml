@@ -4,7 +4,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      DB_URL: jdbc:postgresql://db:5432/deckgame
+      DB_URL: jdbc:mysql://db:3306/deckgame
       DB_USER: deckgame
       DB_PASSWORD: deckgame
     depends_on:
@@ -12,20 +12,16 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:16-alpine
+    image: mysql:8.0
     environment:
-      POSTGRES_DB: deckgame
-      POSTGRES_USER: deckgame
-      POSTGRES_PASSWORD: deckgame
+      MYSQL_DATABASE: deckgame
+      MYSQL_USER: deckgame
+      MYSQL_PASSWORD: deckgame
+      MYSQL_ROOT_PASSWORD: root
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - db-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U deckgame -d deckgame"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      - mysql_data:/var/lib/mysql   
 
 volumes:
   db-data:
